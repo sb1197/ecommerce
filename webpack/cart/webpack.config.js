@@ -6,10 +6,10 @@ module.exports = {
   devServer: {
     port: 8082,
     headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-        "Access-Control-Allow-Headers": "*",
-        "Cross-Origin-Resource-Policy": "cross-origin", // Add this line to allow cross-origin requests
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin", // Add this line to allow cross-origin requests
     },
   },
   plugins: [
@@ -27,7 +27,11 @@ module.exports = {
         react: {
           singleton: true, // Ensure only one instance of React or the package mentioned is used across the host and remote applications
         },
-      }
+        "webpack-dev-server": {
+          version: "^6.0.0", // Specify the version of webpack-dev-server to be shared
+          singleton: true, // Ensure only one instance of webpack-dev-server is used across the host and remote applications
+        },
+      },
     }),
   ],
 };

@@ -20,7 +20,13 @@ module.exports = {
       name: "products",
       filename: "remoteEntry.js",
       exposes: {
-        "./ProductsIndex": "./src/index",
+        "./ProductsIndex": "./src/bootstrap",
+      },
+      shared: {
+        "webpack-dev-server": {
+          version: "^6.0.0",
+          singleton: true,
+        },
       },
     }),
   ],
