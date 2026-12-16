@@ -18,10 +18,16 @@ module.exports = {
     }),
     new ModuleFederationPlugin({
       name: "cart",
-      filename: "remoteEntry.js",
+      filename: "remoteEntry.js", // The name of the file that will be generated for the remote entry point and is used by the host application to load the remote module.
       exposes: {
         "./CartShow": "./src/index",
       },
+      // Add shared dependencies here if you want to share any or other libraries between the host and remote applications
+      shared: {
+        react: {
+          singleton: true, // Ensure only one instance of React or the package mentioned is used across the host and remote applications
+        },
+      }
     }),
   ],
 };
