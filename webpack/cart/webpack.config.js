@@ -17,7 +17,7 @@ module.exports = {
       template: "./public/index.html",
     }),
     new ModuleFederationPlugin({
-      name: "cart",
+      name: "cart", // The name of the remote module, which will be used by the host application to reference this remote module.
       filename: "remoteEntry.js", // The name of the file that will be generated for the remote entry point and is used by the host application to load the remote module.
       exposes: {
         "./CartShow": "./src/index",
