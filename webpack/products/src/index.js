@@ -10,4 +10,4 @@ const products = `
 </div>
 `;
 
-document.querySelector('#container-root').innerHTML = products;
+document.querySelector('#dev-products').innerHTML = products;
